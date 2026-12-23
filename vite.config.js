@@ -1,12 +1,32 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// The Android app reads the catalog at a stable URL, /apps.json. The site itself
+// keeps importing src/apps.json, so there is a single source of truth.
+function publishCatalog() {
+  const read = () => readFileSync(new URL('./src/apps.json', import.meta.url), 'utf8')
+  return {
+    name: 'publish-catalog',
+    configureServer(server) {
+      server.middlewares.use('/apps.json', (_req, res) => {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8')
+        res.end(read())
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'apps.json', source: read() })
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
+    publishCatalog(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],

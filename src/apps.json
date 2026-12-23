@@ -1,25 +1,37 @@
 [
   {
+    "owner": "CallMeTrinity",
+    "repo": "tnt-store-android",
+    "packageName": "fr.antoninpamart.tntstore",
+    "name": "TNT Store",
+    "description": "Le store en version Android : installe les applications et suit leurs mises à jour",
+    "icon": "/icon-192.png"
+  },
+  {
     "owner": "marmottes-industries",
     "repo": "villard-appli",
+    "packageName": "com.marmottesindustries.lesmarmottes",
     "name": "Les Marmottes Appli",
     "description": "Version mobile du site villard.antoninpamart.fr"
   },
   {
     "owner": "allegroconfuoco",
     "repo": "mobile",
+    "packageName": "com.callmetrinity.fuoco",
     "name": "Fuoco",
     "description": "Application mobile pour écouter sa musique locale"
   },
   {
-    "owner": "CallMeTrinity",
+    "owner": "Kadens-corp",
     "repo": "kadens-mobile",
+    "packageName": "fr.antoninpamart.kadens",
     "name": "Kadens - Suivi de séances",
     "description": "Application pour suivre ses séances de sport"
   },
   {
     "owner": "CallMeTrinity",
     "repo": "nobemol",
+    "packageName": "fr.antoninpamart.nobemol",
     "name": "Nobémol",
     "description": "Application pour apprendre le solfège"
   }

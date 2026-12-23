@@ -4,7 +4,7 @@ Personal Android app store — a Vue 3 SPA/PWA that lists your own apps and serv
 
 ## How it works
 
-- `src/apps.json` is the catalog: a list of public GitHub repos.
+- `src/apps.json` is the catalog: a list of public GitHub repos. The build also publishes it at `/apps.json`, where the [Android app](https://github.com/CallMeTrinity/tnt-store-android) reads it.
 - For each repo, the app calls the public GitHub Releases API in the browser and shows the latest version, release notes, version history, and every `.apk` asset with size/downloads, plus a QR code so you can scan a download link from your phone.
 - Release data is cached in `localStorage` (stale-while-revalidate, 2 min TTL, re-checked whenever the app comes back to the foreground) and by the service worker, so the store loads instantly and works offline with last-known data. APK files themselves are never cached.
 - Unauthenticated GitHub API limit is 60 requests/hour/IP (1 request per repo per refresh) — plenty for personal use.
@@ -17,13 +17,14 @@ Append an entry to `src/apps.json` and redeploy:
 {
   "owner": "your-github-username",
   "repo": "your-app-repo",
+  "packageName": "com.example.yourapp",
   "name": "Display Name",
   "description": "Optional short description.",
   "icon": "/app-icons/your-app.png"
 }
 ```
 
-Only `owner` and `repo` are required. The repo must be **public** and its releases must contain `.apk` assets. `icon` is optional (a path under `public/` or any URL); without it a letter tile is shown.
+Only `owner` and `repo` are required by the site. `packageName` (the Android `applicationId`) is required by the Android app, which skips entries without it. The repo must be **public** and its releases must contain `.apk` assets. `icon` is optional (a path under `public/` or any URL); without it a letter tile is shown.
 
 > The two entries shipped in `apps.json` (NewPipe, Termux) are examples — replace them with your repos.
 

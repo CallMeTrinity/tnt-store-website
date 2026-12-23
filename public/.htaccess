@@ -17,9 +17,9 @@ AddType application/manifest+json .webmanifest
   <FilesMatch "\.(js|css|png|svg|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  # The service worker, manifest and entry point must always revalidate,
+  # The service worker, manifest, entry point and catalog must always revalidate,
   # otherwise app updates can take days to reach clients
-  <FilesMatch "^(sw\.js|registerSW\.js|manifest\.webmanifest|index\.html)$">
+  <FilesMatch "^(sw\.js|registerSW\.js|manifest\.webmanifest|index\.html|apps\.json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
