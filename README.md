@@ -24,6 +24,8 @@ Append an entry to `src/apps.json` and redeploy:
 }
 ```
 
+`owner` is a GitHub user **or** organization, yours or someone else's. Both the site and the Android app sort the catalog by owner and offer a filter as soon as there are several; there is nothing else to declare.
+
 Only `owner` and `repo` are required by the site. `packageName` (the Android `applicationId`) is required by the Android app, which skips entries without it. The repo must be **public** and its releases must contain `.apk` assets. `icon` is optional (a path under `public/` or any URL); without it a letter tile is shown.
 
 > The two entries shipped in `apps.json` (NewPipe, Termux) are examples — replace them with your repos.
