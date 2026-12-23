@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import apps from '../apps.json'
-import { useReleases } from '../composables/useReleases'
+import { pickLatest, useReleases } from '../composables/useReleases'
 import AppIcon from '../components/AppIcon.vue'
 import ReleaseItem from '../components/ReleaseItem.vue'
 import ShareButton from '../components/ShareButton.vue'
@@ -21,8 +21,8 @@ const app = computed(
 )
 
 const state = useReleases(props.owner, props.repo)
-const latest = computed(() => state.releases[0] ?? null)
-const older = computed(() => state.releases.slice(1))
+const latest = computed(() => pickLatest(state.releases))
+const others = computed(() => state.releases.filter((r) => r !== latest.value))
 </script>
 
 <template>
@@ -71,12 +71,12 @@ const older = computed(() => state.releases.slice(1))
         <ReleaseItem :release="latest" latest />
       </div>
 
-      <template v-if="older.length">
+      <template v-if="others.length">
         <h2 class="font-display text-xl font-bold uppercase tracking-wide text-coal-300 mt-12 mb-4">
-          Previous versions
+          Other versions
         </h2>
         <div class="space-y-3">
-          <ReleaseItem v-for="release in older" :key="release.tag" :release="release" />
+          <ReleaseItem v-for="release in others" :key="release.tag" :release="release" />
         </div>
       </template>
     </template>

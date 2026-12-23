@@ -57,6 +57,15 @@ async function refresh(state, id) {
 }
 
 /**
+ * The release visitors should download: the newest stable one. Prereleases are
+ * only promoted when the app has never had a stable release. Same rule as the
+ * Android app, where users can opt in to betas.
+ */
+export function pickLatest(releases) {
+  return releases.find((r) => !r.prerelease) ?? releases[0] ?? null
+}
+
+/**
  * Stale-while-revalidate release data for one repo. Shared across views,
  * hydrated from localStorage so the store renders instantly (and offline).
  */

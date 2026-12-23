@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { useReleases } from '../composables/useReleases'
+import { pickLatest, useReleases } from '../composables/useReleases'
 import { formatBytes, formatDate } from '../utils'
 import AppIcon from './AppIcon.vue'
 import QrModal from './QrModal.vue'
@@ -11,7 +11,7 @@ const props = defineProps({
 })
 
 const state = useReleases(props.app.owner, props.app.repo)
-const latest = computed(() => state.releases[0] ?? null)
+const latest = computed(() => pickLatest(state.releases))
 const apk = computed(() => latest.value?.apks[0] ?? null)
 const showQr = ref(false)
 </script>
